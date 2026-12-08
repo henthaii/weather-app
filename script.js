@@ -53,15 +53,20 @@ searchSubmit();
 function toggleTemp () {
     const toggleButton = document.querySelector(".toggle");
     const container = document.querySelector(".container");
+
+    let degreeValue = true;
+
+    const celsius = ((data.currentConditions.temp) - 32) * (5/9);
+    const fahrenheit = celsius * (9/5) + 32
+
     toggleButton.addEventListener("click",(event) => {
-        container.textContent = '';
-        const tempDisplay = document.createElement('p');
-        const celsius = (data.currentConditions.temp) - 32 * (5/9);
-        const fahrenheit = `${data.currentConditions.temp}`
-        if (tempDisplay = `Current Temp: ${fahrenheit} F`) {
+        
+        if (degreeValue) {
             tempDisplay.textContent = `Current Temp: ${celsius} C`;
+            degreeValue = false;
         }   else {
             tempDisplay.textContent = `Current Temp: ${fahrenheit} F`;
+            degreeValue = true;
         }    
         container.appendChild(tempDisplay);
     })
