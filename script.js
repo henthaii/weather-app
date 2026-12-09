@@ -32,11 +32,12 @@ async function searchSubmit() {
 
                     //Consts for data
                     const tempDisplay = document.createElement('p');
-                    
+                    toggleButton = document.createElement()
+                    tempDisplay.classList.add('display');
                     tempDisplay.textContent = `Current Temp: ${data.currentConditions.temp} F`;
-                    tempDisplay.innerHTML += `<button class="toggle">Toggle Temperature</button>`
+                    container.innerHTML += `<button class="toggle">Toggle Temperature</button>`
                     container.appendChild(tempDisplay);
-
+                    toggleTemp();
                     console.log(data);
                 })
                 .catch(function(err) {
@@ -50,18 +51,18 @@ async function searchSubmit() {
 }
 searchSubmit();
 
-function toggleTemp () {
+function toggleTemp (data) {
     const toggleButton = document.querySelector(".toggle");
     const container = document.querySelector(".container");
-
-    let degreeValue = true;
-
     const celsius = ((data.currentConditions.temp) - 32) * (5/9);
-    const fahrenheit = celsius * (9/5) + 32
+    const fahrenheit = celsius * (9/5) + 32;
+    const tempDisplay = document.querySelector(".display");
+    
+    let degreeValue = true;
 
     toggleButton.addEventListener("click",(event) => {
         
-        if (degreeValue) {
+        if (degreeValue === true) {
             tempDisplay.textContent = `Current Temp: ${celsius} C`;
             degreeValue = false;
         }   else {
@@ -70,4 +71,4 @@ function toggleTemp () {
         }    
         container.appendChild(tempDisplay);
     })
-}
+};
